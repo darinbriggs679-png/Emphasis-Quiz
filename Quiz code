@@ -1,0 +1,931 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Emphasis Finder</title>
+<style>
+  :root {
+    --bg: #f5f6fa;
+    --card: #ffffff;
+    --text: #1f2430;
+    --muted: #5d6475;
+    --accent: #3b5bdb;
+    --accent-dark: #2f49b0;
+    --border: #d9dce6;
+    --soft: #eef1ff;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.55;
+  }
+  header {
+    text-align: center;
+    padding: 28px 16px 8px;
+  }
+  header h1 { margin: 0; font-size: 1.8rem; }
+  header p { margin: 6px 0 0; color: var(--muted); }
+  main {
+    max-width: 680px;
+    margin: 16px auto 40px;
+    padding: 0 16px;
+  }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 24px;
+  }
+  .hidden { display: none; }
+  h2 { margin-top: 0; }
+  h3 { margin-bottom: 4px; }
+  label.field-label { display: block; font-weight: 600; margin-bottom: 8px; }
+  select {
+    width: 100%;
+    padding: 10px;
+    font-size: 1rem;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: #fff;
+  }
+  button {
+    margin-top: 20px;
+    padding: 11px 22px;
+    font-size: 1rem;
+    border: none;
+    border-radius: 8px;
+    background: var(--accent);
+    color: #fff;
+    cursor: pointer;
+  }
+  button:hover:not(:disabled) { background: var(--accent-dark); }
+  button:disabled { background: #b4bbd6; cursor: not-allowed; }
+  button.secondary {
+    background: transparent;
+    color: var(--accent);
+    border: 1px solid var(--accent);
+  }
+  button.secondary:hover:not(:disabled) { background: var(--soft); }
+  .button-row { display: flex; gap: 12px; flex-wrap: wrap; }
+  .counter { color: var(--muted); font-size: 0.9rem; margin: 0 0 6px; }
+  .progress {
+    height: 8px;
+    background: var(--border);
+    border-radius: 999px;
+    overflow: hidden;
+    margin-bottom: 18px;
+  }
+  .progress-fill {
+    height: 100%;
+    width: 0;
+    background: var(--accent);
+    transition: width 0.25s ease;
+  }
+  .option {
+    display: block;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 12px 14px;
+    margin-top: 10px;
+    cursor: pointer;
+  }
+  .option:hover { background: var(--soft); }
+  .option input { margin-right: 10px; }
+  .option.selected { border-color: var(--accent); background: var(--soft); }
+  ul.emphasis-intro { padding-left: 20px; }
+  ul.emphasis-intro li { margin-bottom: 6px; }
+  .trait-row { margin: 10px 0; }
+  .trait-head {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 4px;
+  }
+  .bar-track {
+    height: 14px;
+    background: var(--border);
+    border-radius: 999px;
+    overflow: hidden;
+  }
+  .bar-fill {
+    height: 100%;
+    background: var(--accent);
+    border-radius: 999px;
+    min-width: 0;
+    transition: width 0.4s ease;
+  }
+  .bar-fill.top-trait { background: #2b8a3e; }
+  footer {
+    max-width: 680px;
+    margin: 0 auto 40px;
+    padding: 0 16px;
+    text-align: center;
+    color: var(--muted);
+    font-size: 0.9rem;
+  }
+  .emphasis-result {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px 16px;
+    margin-top: 12px;
+  }
+  .emphasis-result.top { border-color: var(--accent); }
+  .emphasis-result h3 { margin: 0 0 2px; }
+  .badge {
+    display: inline-block;
+    font-size: 0.8rem;
+    padding: 2px 10px;
+    border-radius: 999px;
+    background: var(--soft);
+    color: var(--accent-dark);
+    margin-bottom: 6px;
+  }
+  details { margin-top: 18px; }
+  summary { cursor: pointer; font-weight: 600; color: var(--accent-dark); }
+  .note { color: var(--muted); font-size: 0.95rem; }
+  button:focus-visible, select:focus-visible, .option:focus-within {
+    outline: 3px solid #f59f00;
+    outline-offset: 2px;
+  }
+
+  /* Phone-sized screens */
+  @media (max-width: 520px) {
+    header h1 { font-size: 1.45rem; }
+    header { padding-top: 20px; }
+    .card { padding: 16px; }
+    .button-row { flex-direction: column; gap: 0; }
+    .button-row button, #btn-major, #btn-start-quiz { width: 100%; }
+    .button-row button { margin-top: 12px; }
+    .option { padding: 14px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Emphasis Finder</h1>
+  <p>Learn about your major and see which emphases fit you. The choice is always yours.</p>
+</header>
+
+<main>
+  <!-- Screen 1: choose a major -->
+  <section id="screen-major" class="card">
+    <h2>Which major are you in?</h2>
+    <label class="field-label" for="major-select">Select your major</label>
+    <select id="major-select"></select>
+    <button id="btn-major">Continue</button>
+  </section>
+
+  <!-- Screen 2: major explanation -->
+  <section id="screen-explain" class="card hidden">
+    <h2 id="explain-title"></h2>
+    <p id="explain-text"></p>
+    <h3>Emphases you can choose from</h3>
+    <ul id="explain-emphases" class="emphasis-intro"></ul>
+    <p class="note">Next is a short quiz about what you enjoy. It will show your trait profile and which emphases fit it.</p>
+    <div class="button-row">
+      <button id="btn-explain-back" class="secondary">Choose a different major</button>
+      <button id="btn-start-quiz">Start the quiz</button>
+    </div>
+  </section>
+
+  <!-- Screen 3: quiz -->
+  <section id="screen-quiz" class="card hidden">
+    <p id="quiz-counter" class="counter"></p>
+    <div class="progress" role="progressbar" aria-label="Quiz progress"
+         aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="quiz-progress">
+      <div class="progress-fill" id="quiz-progress-fill"></div>
+    </div>
+    <h2 id="quiz-question"></h2>
+    <div id="quiz-options"></div>
+    <div class="button-row">
+      <button id="btn-back" class="secondary">Back</button>
+      <button id="btn-next" disabled>Next</button>
+    </div>
+  </section>
+
+  <!-- Screen 4: results -->
+  <section id="screen-results" class="card hidden">
+    <h2>Your results</h2>
+    <p class="note">Nice work finishing the quiz! Here is what your answers say about you. Nothing here is a rule. You know yourself best, so use this as a starting point and choose the path that feels right to you.</p>
+    <h3 style="margin-top:18px;">Your trait profile</h3>
+    <p class="note">The longer the bar, the more often you picked answers connected to that trait.</p>
+    <div id="trait-profile"></div>
+    <h3 style="margin-top:22px;">Emphases that fit you</h3>
+    <p class="note">These are the emphases closest to your traits. This is a guide, not a decision. Read about each one and choose what feels right to you.</p>
+    <div id="emphasis-results"></div>
+    <details id="other-details" class="hidden">
+      <summary>See the other emphases</summary>
+      <div id="emphasis-others"></div>
+    </details>
+    <div class="button-row">
+      <button id="btn-retake" class="secondary">Retake the quiz</button>
+      <button id="btn-restart" class="secondary">Choose a different major</button>
+    </div>
+  </section>
+</main>
+
+<footer>
+  Your answers stay on this page. Nothing is saved or sent anywhere.
+</footer>
+
+<script>
+/* ============================================================
+   DATA
+   Traits, majors (with emphases tagged by trait), and the
+   general quiz questions shared by every major.
+   ============================================================ */
+const TRAITS = {
+  analytical: "Analytical",
+  creative: "Creative",
+  people: "People-focused",
+  structured: "Structured and organized",
+  hands: "Hands-on building",
+  science: "Science and research curious"
+};
+
+const MAJORS = {
+  "computer-science": {
+    name: "Computer Science",
+    explanation:
+      "Computer Science is the study of how computers work and how to use them to solve problems. " +
+      "You learn to write programs, design algorithms (step-by-step methods for solving problems), " +
+      "organize and process data, and understand how software and hardware fit together. " +
+      "The core classes are similar for everyone, and then your emphasis lets you go deeper in one " +
+      "area. Computer Science is not only about coding alone at a screen. Depending on the path, " +
+      "it can involve design, teamwork, art, or science.",
+    emphases: [
+      {
+        id: "hci",
+        name: "Human-Computer Interaction",
+        traits: ["people", "creative"],
+        description:
+          "Focuses on how people use technology. You study design, user research, and testing so " +
+          "that apps and websites are easy and enjoyable to use.",
+        why: "It is built around understanding people and designing creative solutions for them."
+      },
+      {
+        id: "se",
+        name: "Software Engineering",
+        traits: ["analytical", "structured", "people"],
+        description:
+          "Focuses on planning, building, testing, and maintaining large software projects, " +
+          "usually as part of a team.",
+        why: "It rewards careful, organized problem solving and working well with a team."
+      },
+      {
+        id: "games",
+        name: "Animation and Games",
+        traits: ["creative", "hands"],
+        description:
+          "Focuses on building games and animated worlds, combining programming with graphics, " +
+          "storytelling, and design.",
+        why: "It is about creating things, trying ideas, and building them yourself."
+      },
+      {
+        id: "bio",
+        name: "Bioinformatics",
+        traits: ["analytical", "science"],
+        description:
+          "Uses computing to study biology and health, such as analyzing DNA data to better " +
+          "understand diseases.",
+        why: "It uses analytical thinking to answer questions from science and research."
+      }
+    ]
+  },
+
+  "business-administration": {
+    name: "Business Administration",
+    explanation:
+      "Business Administration teaches how organizations run: how they earn and manage money, " +
+      "sell products and services, and organize and lead people. Most programs start with a " +
+      "shared core in accounting, economics, marketing, and management, and then your emphasis " +
+      "focuses on one area. Careers range from analyzing numbers to leading teams to starting " +
+      "your own company.",
+    emphases: [
+      {
+        id: "marketing",
+        name: "Marketing",
+        traits: ["creative", "people"],
+        description:
+          "Focuses on understanding customers and getting products noticed through advertising, " +
+          "branding, social media, and market research.",
+        why: "It combines creative ideas with understanding what people want."
+      },
+      {
+        id: "finance",
+        name: "Finance",
+        traits: ["analytical", "structured"],
+        description:
+          "Focuses on money: investing, budgeting, risk, and helping companies and people make " +
+          "sound financial decisions.",
+        why: "It rewards careful number work and organized, methodical thinking."
+      },
+      {
+        id: "management",
+        name: "Management and Leadership",
+        traits: ["people", "structured"],
+        description:
+          "Focuses on leading teams, organizing projects, and running day-to-day operations.",
+        why: "It is about working with people and keeping things organized and moving."
+      },
+      {
+        id: "entrepreneurship",
+        name: "Entrepreneurship",
+        traits: ["creative", "hands"],
+        description:
+          "Focuses on starting and growing new ventures, from developing an idea to launching a " +
+          "real business.",
+        why: "It is about coming up with ideas and building them into something real."
+      }
+    ]
+  },
+
+  "psychology": {
+    name: "Psychology",
+    explanation:
+      "Psychology is the scientific study of the mind and behavior: how people think, feel, " +
+      "learn, and act. You study research methods and statistics along with topics like " +
+      "development, memory, personality, and mental health. Your emphasis points you toward " +
+      "helping people directly, doing research, or applying psychology in workplaces.",
+    emphases: [
+      {
+        id: "clinical",
+        name: "Clinical and Counseling",
+        traits: ["people", "science"],
+        description:
+          "Focuses on understanding mental health and supporting people through therapy and " +
+          "counseling. It usually leads to graduate study.",
+        why: "It centers on helping people, backed by scientific understanding."
+      },
+      {
+        id: "cognitive",
+        name: "Cognitive and Neuroscience",
+        traits: ["analytical", "science"],
+        description:
+          "Focuses on how the brain produces thinking, memory, and decisions, using experiments " +
+          "and data.",
+        why: "It uses analytical thinking and research to answer scientific questions."
+      },
+      {
+        id: "io",
+        name: "Industrial-Organizational",
+        traits: ["people", "structured", "analytical"],
+        description:
+          "Applies psychology to the workplace, such as hiring, training, teamwork, and " +
+          "employee well-being.",
+        why: "It uses data and organized systems to improve how people work together."
+      }
+    ]
+  },
+
+  "biology": {
+    name: "Biology",
+    explanation:
+      "Biology is the study of living things, from cells and genes to whole ecosystems. You " +
+      "take courses in chemistry, genetics, ecology, and anatomy, and spend time in labs and " +
+      "sometimes in the field. Your emphasis shapes whether you head toward health careers, " +
+      "research, or the outdoors.",
+    emphases: [
+      {
+        id: "health",
+        name: "Health Sciences (Pre-Health)",
+        traits: ["science", "people"],
+        description:
+          "Prepares you for medical, dental, pharmacy, or other health careers, with focus on " +
+          "anatomy, physiology, and patient care.",
+        why: "It combines science with a desire to help people."
+      },
+      {
+        id: "ecology",
+        name: "Ecology and Environmental Biology",
+        traits: ["science", "hands"],
+        description:
+          "Focuses on ecosystems, wildlife, and conservation, often with fieldwork outdoors.",
+        why: "It mixes scientific curiosity with hands-on work in the field."
+      },
+      {
+        id: "molecular",
+        name: "Molecular and Cellular Biology",
+        traits: ["science", "analytical"],
+        description:
+          "Focuses on how cells, genes, and proteins work, using lab research and data analysis.",
+        why: "It rewards analytical thinking and research curiosity."
+      },
+      {
+        id: "biotech",
+        name: "Biotechnology and Lab Science",
+        traits: ["hands", "science", "structured"],
+        description:
+          "Focuses on practical lab techniques used in medicine, agriculture, and industry.",
+        why: "It is a careful, hands-on way to put science to work."
+      }
+    ]
+  },
+
+  "communication": {
+    name: "Communication",
+    explanation:
+      "Communication studies how people share ideas through speaking, writing, media, and " +
+      "technology. You learn to write clearly, present well, and understand audiences. " +
+      "Emphases lead toward careers in news, public relations, media production, or " +
+      "workplace communication.",
+    emphases: [
+      {
+        id: "journalism",
+        name: "Journalism",
+        traits: ["creative", "analytical"],
+        description:
+          "Focuses on researching, investigating, and telling true stories through writing, " +
+          "audio, and video.",
+        why: "It pairs storytelling with careful digging for facts."
+      },
+      {
+        id: "pr",
+        name: "Public Relations",
+        traits: ["people", "creative"],
+        description:
+          "Focuses on shaping how organizations connect with the public through messaging, " +
+          "events, and media.",
+        why: "It is built on relationships and creative messaging."
+      },
+      {
+        id: "media",
+        name: "Media Production",
+        traits: ["creative", "hands"],
+        description:
+          "Focuses on making video, audio, and digital content using cameras, editing tools, " +
+          "and studios.",
+        why: "It is about creating and building media with your own hands."
+      },
+      {
+        id: "orgcomm",
+        name: "Organizational Communication",
+        traits: ["people", "structured"],
+        description:
+          "Focuses on how communication works inside companies and teams, including " +
+          "leadership, conflict, and change.",
+        why: "It is about helping groups of people work together in an organized way."
+      }
+    ]
+  },
+
+  "english": {
+    name: "English",
+    explanation:
+      "English studies literature, language, and writing. You read widely, learn to analyze " +
+      "texts, and practice writing for different purposes. The skills transfer to many " +
+      "careers, including publishing, teaching, law, marketing, and technical communication.",
+    emphases: [
+      {
+        id: "creative-writing",
+        name: "Creative Writing",
+        traits: ["creative", "people"],
+        description:
+          "Focuses on writing fiction, poetry, and creative nonfiction, and learning from " +
+          "workshops with other writers.",
+        why: "It is about original ideas and stories about people."
+      },
+      {
+        id: "literature",
+        name: "Literature and Criticism",
+        traits: ["analytical", "science"],
+        description:
+          "Focuses on reading closely, researching, and writing arguments about books and ideas.",
+        why: "It rewards careful analysis and research."
+      },
+      {
+        id: "technical-writing",
+        name: "Professional and Technical Writing",
+        traits: ["structured", "analytical"],
+        description:
+          "Focuses on clear, organized writing for the workplace, such as manuals, reports, " +
+          "and web content.",
+        why: "It values clarity, organization, and careful thinking."
+      }
+    ]
+  },
+
+  "education": {
+    name: "Education",
+    explanation:
+      "Education prepares you to teach and support learners. You study how people learn, how " +
+      "to plan lessons, and how to manage a classroom, and you spend time observing and " +
+      "student teaching in real schools. Your emphasis decides the age group or setting you " +
+      "are prepared to work in.",
+    emphases: [
+      {
+        id: "elementary",
+        name: "Elementary Education",
+        traits: ["people", "creative"],
+        description:
+          "Prepares you to teach young children across many subjects, with creative, " +
+          "engaging lessons.",
+        why: "It is built around caring for people and creative teaching."
+      },
+      {
+        id: "secondary",
+        name: "Secondary Education",
+        traits: ["people", "structured"],
+        description:
+          "Prepares you to teach a specific subject to middle or high school students.",
+        why: "It combines working with people with well-organized planning."
+      },
+      {
+        id: "special-ed",
+        name: "Special Education",
+        traits: ["people", "analytical"],
+        description:
+          "Prepares you to support students with different learning needs, using assessment " +
+          "and individualized plans.",
+        why: "It uses careful problem solving to help individual students."
+      },
+      {
+        id: "curriculum",
+        name: "Curriculum and Educational Technology",
+        traits: ["creative", "structured"],
+        description:
+          "Focuses on designing lessons, courses, and learning tools, including digital ones.",
+        why: "It mixes creative design with organized planning."
+      }
+    ]
+  }
+};
+
+/* HOW TO ADD A MAJOR
+   Copy any entry above, give it a new key and name, and write its
+   explanation and emphases. Tag each emphasis with 2 or 3 of the trait keys
+   (analytical, creative, people, structured, hands, science).
+   No other part of the code needs to change. */
+
+/* Each answer gives one point to one trait.
+   Every question offers 4 of the 6 traits, rotated so that each trait
+   appears in exactly 8 of the 12 questions (no trait has an advantage). */
+const QUESTIONS = [
+  {
+    text: "You have a free afternoon for a project. Which sounds the most fun?",
+    options: [
+      { text: "Designing the look of a poster or an app for a club", trait: "creative" },
+      { text: "Figuring out why a puzzle or spreadsheet does not add up", trait: "analytical" },
+      { text: "Helping friends work through a problem they are stuck on", trait: "people" },
+      { text: "Tinkering with something to build or fix it", trait: "hands" }
+    ]
+  },
+  {
+    text: "In a group project, which role do you naturally take?",
+    options: [
+      { text: "The organizer who makes the plan and tracks deadlines", trait: "structured" },
+      { text: "The communicator who keeps everyone on the same page", trait: "people" },
+      { text: "The idea person who shapes the look and feel", trait: "creative" },
+      { text: "The curious one who asks questions and looks up the evidence", trait: "science" }
+    ]
+  },
+  {
+    text: "Which would you rather spend an hour doing?",
+    options: [
+      { text: "Working through a tricky logic puzzle", trait: "analytical" },
+      { text: "Organizing a messy schedule or set of files", trait: "structured" },
+      { text: "Assembling or repairing something", trait: "hands" },
+      { text: "Watching a documentary on how nature works", trait: "science" }
+    ]
+  },
+  {
+    text: "Which class project sounds the best?",
+    options: [
+      { text: "Making a short film or piece of artwork", trait: "creative" },
+      { text: "Interviewing people for a community survey", trait: "people" },
+      { text: "Building a working model", trait: "hands" },
+      { text: "Testing a hypothesis in a lab", trait: "science" }
+    ]
+  },
+  {
+    text: "A friend asks you for help with a hard decision. How do you help?",
+    options: [
+      { text: "Break the problem into logical pieces and weigh them", trait: "analytical" },
+      { text: "Listen and talk it through together", trait: "people" },
+      { text: "Make a step-by-step plan", trait: "structured" },
+      { text: "Look up how others handled similar situations", trait: "science" }
+    ]
+  },
+  {
+    text: "Which weekend hobby sounds the most like you?",
+    options: [
+      { text: "Strategy games and brain teasers", trait: "analytical" },
+      { text: "Drawing, music, or writing", trait: "creative" },
+      { text: "Planning trips or organizing a collection", trait: "structured" },
+      { text: "Woodworking, cooking, or electronics", trait: "hands" }
+    ]
+  },
+  {
+    text: "At a museum, which exhibit would you spend the most time at?",
+    options: [
+      { text: "How communities live and work together", trait: "people" },
+      { text: "How big machines and cities are planned and run", trait: "structured" },
+      { text: "The build-it-yourself, hands-on exhibit", trait: "hands" },
+      { text: "The science of the human body or outer space", trait: "science" }
+    ]
+  },
+  {
+    text: "Which compliment would mean the most to you?",
+    options: [
+      { text: "\"You are so sharp at figuring things out.\"", trait: "analytical" },
+      { text: "\"You come up with such original ideas.\"", trait: "creative" },
+      { text: "\"You make everyone feel welcome.\"", trait: "people" },
+      { text: "\"You are so curious and thorough.\"", trait: "science" }
+    ]
+  },
+  {
+    text: "You get a big assignment. What do you do first?",
+    options: [
+      { text: "Break it down into logical parts", trait: "analytical" },
+      { text: "Sketch out ideas freely to see what comes up", trait: "creative" },
+      { text: "Make a schedule with due dates", trait: "structured" },
+      { text: "Research the background before deciding anything", trait: "science" }
+    ]
+  },
+  {
+    text: "Which kind of workplace sounds the best?",
+    options: [
+      { text: "A quiet space to focus on tough problems", trait: "analytical" },
+      { text: "A busy, team-centered place with lots of conversation", trait: "people" },
+      { text: "A well-run office with clear processes", trait: "structured" },
+      { text: "A workshop or lab bench where things get built", trait: "hands" }
+    ]
+  },
+  {
+    text: "Which of these frustrates you the most?",
+    options: [
+      { text: "Rules that block new ideas", trait: "creative" },
+      { text: "Sloppy, disorganized work", trait: "structured" },
+      { text: "People who talk about doing something but never do it", trait: "hands" },
+      { text: "Claims that have no evidence behind them", trait: "science" }
+    ]
+  },
+  {
+    text: "What would you be proudest of at graduation?",
+    options: [
+      { text: "Solving a problem others could not", trait: "analytical" },
+      { text: "Making something original and beautiful", trait: "creative" },
+      { text: "Helping others succeed", trait: "people" },
+      { text: "Building something that really works", trait: "hands" }
+    ]
+  }
+];
+
+/* ============================================================
+   SCORING (pure functions, no page access)
+   ============================================================ */
+function scoreTraits(answerTraits) {
+  const scores = {};
+  Object.keys(TRAITS).forEach(t => { scores[t] = 0; });
+  answerTraits.forEach(t => { scores[t] += 1; });
+  return scores;
+}
+
+/* How closely an emphasis matches the student's profile.
+   The student's profile is a list of trait scores; an emphasis is a set of
+   trait tags. Fit is the cosine similarity between the two (0 to 1), so an
+   emphasis with more tags is not favored or penalized just for its tag count. */
+function fitScore(emphasis, traitScores) {
+  const studentLength = Math.sqrt(
+    Object.values(traitScores).reduce((sum, s) => sum + s * s, 0)
+  );
+  if (studentLength === 0) return 0;
+  const tagTotal = emphasis.traits.reduce((sum, t) => sum + traitScores[t], 0);
+  return tagTotal / (studentLength * Math.sqrt(emphasis.traits.length));
+}
+
+/* Rank every emphasis, then split into a small "top" set and the rest.
+   Top set: every emphasis within 85% of the best fit, at least 2, at most 3.
+   This shows a small set of good fits, never a single winner. */
+function rankEmphases(major, traitScores) {
+  const ranked = major.emphases
+    .map(e => ({ emphasis: e, fit: fitScore(e, traitScores) }))
+    .sort((a, b) => b.fit - a.fit);
+
+  const best = ranked[0].fit;
+  let topCount = ranked.filter(r => r.fit >= best * 0.85).length;
+  topCount = Math.max(2, Math.min(3, topCount));
+  topCount = Math.min(topCount, ranked.length);
+
+  ranked.forEach((r, i) => {
+    r.isTop = i < topCount;
+    if (r.fit === best) r.label = "Closest fit";
+    else if (r.isTop) r.label = "Strong fit";
+    else r.label = "Other emphasis to explore";
+  });
+  return ranked;
+}
+
+/* ============================================================
+   PAGE LOGIC
+   ============================================================ */
+/* answers[i] holds the index of the option chosen for question i */
+const state = { majorId: null, questionIndex: 0, answers: [] };
+
+const el = id => document.getElementById(id);
+const screens = ["screen-major", "screen-explain", "screen-quiz", "screen-results"];
+
+function show(screenId) {
+  screens.forEach(s => el(s).classList.toggle("hidden", s !== screenId));
+  window.scrollTo(0, 0);
+}
+
+function makeEl(tag, text, className) {
+  const node = document.createElement(tag);
+  if (text) node.textContent = text;
+  if (className) node.className = className;
+  return node;
+}
+
+/* Screen 1 */
+function setupMajorScreen() {
+  const select = el("major-select");
+  select.innerHTML = "";
+  const placeholder = document.createElement("option");
+  placeholder.value = "";
+  placeholder.textContent = "Choose a major...";
+  select.appendChild(placeholder);
+  Object.keys(MAJORS)
+    .sort((a, b) => MAJORS[a].name.localeCompare(MAJORS[b].name))
+    .forEach(id => {
+      const opt = document.createElement("option");
+      opt.value = id;
+      opt.textContent = MAJORS[id].name;
+      select.appendChild(opt);
+    });
+  select.value = "";
+  el("btn-major").disabled = true;
+}
+
+/* Screen 2 */
+function showExplanation() {
+  state.majorId = el("major-select").value;
+  const major = MAJORS[state.majorId];
+  el("explain-title").textContent = major.name;
+  el("explain-text").textContent = major.explanation;
+  const list = el("explain-emphases");
+  list.innerHTML = "";
+  major.emphases.forEach(e => {
+    const li = document.createElement("li");
+    li.appendChild(makeEl("strong", e.name));
+    li.appendChild(document.createTextNode(": " + e.description));
+    list.appendChild(li);
+  });
+  show("screen-explain");
+}
+
+/* Screen 3 */
+function startQuiz() {
+  state.questionIndex = 0;
+  state.answers = [];
+  showQuestion();
+  show("screen-quiz");
+}
+
+function showQuestion() {
+  const i = state.questionIndex;
+  const q = QUESTIONS[i];
+  const total = QUESTIONS.length;
+  const saved = state.answers[i]; // undefined if not answered yet
+
+  el("quiz-counter").textContent = "Question " + (i + 1) + " of " + total;
+  const percent = Math.round(((i + 1) / total) * 100);
+  el("quiz-progress-fill").style.width = percent + "%";
+  el("quiz-progress").setAttribute("aria-valuenow", percent);
+  el("quiz-question").textContent = q.text;
+
+  const box = el("quiz-options");
+  box.innerHTML = "";
+  q.options.forEach((opt, optIndex) => {
+    const label = makeEl("label", null, "option");
+    const radio = document.createElement("input");
+    radio.type = "radio";
+    radio.name = "answer";
+    radio.value = optIndex;
+    if (saved === optIndex) {
+      radio.checked = true;
+      label.classList.add("selected");
+    }
+    radio.addEventListener("change", () => {
+      state.answers[i] = optIndex;
+      box.querySelectorAll(".option").forEach(o => o.classList.remove("selected"));
+      label.classList.add("selected");
+      el("btn-next").disabled = false;
+    });
+    label.appendChild(radio);
+    label.appendChild(document.createTextNode(opt.text));
+    box.appendChild(label);
+  });
+
+  el("btn-next").textContent = i === total - 1 ? "See my results" : "Next";
+  el("btn-next").disabled = saved === undefined;
+}
+
+function nextQuestion() {
+  if (state.answers[state.questionIndex] === undefined) return;
+  if (state.questionIndex < QUESTIONS.length - 1) {
+    state.questionIndex++;
+    showQuestion();
+  } else {
+    showResults();
+  }
+}
+
+function previousQuestion() {
+  if (state.questionIndex === 0) {
+    show("screen-explain");
+  } else {
+    state.questionIndex--;
+    showQuestion();
+  }
+}
+
+/* Screen 4 */
+function buildEmphasisCard(r, scores) {
+  const e = r.emphasis;
+  const card = makeEl("div", null, "emphasis-result" + (r.isTop ? " top" : ""));
+  card.appendChild(makeEl("span", r.label, "badge"));
+  card.appendChild(makeEl("h3", e.name));
+  card.appendChild(makeEl("p", e.description));
+
+  const matching = e.traits
+    .filter(t => scores[t] > 0)
+    .sort((a, b) => scores[b] - scores[a])
+    .map(t => TRAITS[t].toLowerCase());
+  let why = "Why it fits: " + e.why;
+  if (matching.length > 0) {
+    why += " Related traits you showed: " + matching.join(", ") + ".";
+  } else {
+    why += " None of your answers pointed to its traits this time.";
+  }
+  card.appendChild(makeEl("p", why, "note"));
+  return card;
+}
+
+function showResults() {
+  const major = MAJORS[state.majorId];
+  const traitsChosen = state.answers.map((optIndex, qIndex) => QUESTIONS[qIndex].options[optIndex].trait);
+  const scores = scoreTraits(traitsChosen);
+
+  // Trait profile: highest first, drawn as bars
+  const topScore = Math.max(...Object.values(scores));
+  const profile = el("trait-profile");
+  profile.innerHTML = "";
+  Object.keys(scores)
+    .sort((a, b) => scores[b] - scores[a])
+    .forEach(t => {
+      const maxPossible = QUESTIONS.filter(q => q.options.some(o => o.trait === t)).length;
+      const row = makeEl("div", null, "trait-row");
+      const head = makeEl("div", null, "trait-head");
+      head.appendChild(makeEl("span", TRAITS[t]));
+      head.appendChild(makeEl("strong", scores[t] + " of " + maxPossible));
+      const track = makeEl("div", null, "bar-track");
+      track.setAttribute("aria-hidden", "true");
+      const fill = makeEl("div", null, "bar-fill" + (scores[t] === topScore && topScore > 0 ? " top-trait" : ""));
+      fill.style.width = Math.round((scores[t] / maxPossible) * 100) + "%";
+      track.appendChild(fill);
+      row.appendChild(head);
+      row.appendChild(track);
+      profile.appendChild(row);
+    });
+
+  // Emphases: the top set is shown, the rest are tucked into a dropdown
+  const topBox = el("emphasis-results");
+  const otherBox = el("emphasis-others");
+  topBox.innerHTML = "";
+  otherBox.innerHTML = "";
+  const ranked = rankEmphases(major, scores);
+  ranked.forEach(r => {
+    (r.isTop ? topBox : otherBox).appendChild(buildEmphasisCard(r, scores));
+  });
+  const details = el("other-details");
+  details.classList.toggle("hidden", otherBox.children.length === 0);
+  details.open = false;
+
+  show("screen-results");
+}
+
+/* Wire up buttons */
+el("major-select").addEventListener("change", () => {
+  el("btn-major").disabled = el("major-select").value === "";
+});
+el("btn-major").addEventListener("click", showExplanation);
+el("btn-start-quiz").addEventListener("click", startQuiz);
+el("btn-next").addEventListener("click", nextQuestion);
+el("btn-back").addEventListener("click", previousQuestion);
+el("btn-retake").addEventListener("click", startQuiz);
+el("btn-explain-back").addEventListener("click", () => show("screen-major"));
+el("btn-restart").addEventListener("click", () => {
+  setupMajorScreen();
+  show("screen-major");
+});
+
+setupMajorScreen();
+</script>
+</body>
+</html>
