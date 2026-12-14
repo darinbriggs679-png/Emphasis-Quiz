@@ -267,6 +267,7 @@ const MAJORS = {
           "Focuses on how people use technology. You study design, user research, and testing so " +
           "that apps and websites are easy and enjoyable to use.",
         why: "It is built around understanding people and designing creative solutions for them."
+        careers: ["UX Designer", "User Researcher", "Product Designer"]
       },
       {
         id: "se",
@@ -276,6 +277,7 @@ const MAJORS = {
           "Focuses on planning, building, testing, and maintaining large software projects, " +
           "usually as part of a team.",
         why: "It rewards careful, organized problem solving and working well with a team."
+        careers: ["Software Engineer", "Backend Engineer", "Full-Stack Developer", "DevOps Engineer"]
       },
       {
         id: "games",
@@ -285,6 +287,7 @@ const MAJORS = {
           "Focuses on building games and animated worlds, combining programming with graphics, " +
           "storytelling, and design.",
         why: "It is about creating things, trying ideas, and building them yourself."
+        careers: ["Concept Artists", "2D/3D Animators", "Character Riggers", "Editors", "etc."]
       },
       {
         id: "bio",
@@ -294,6 +297,7 @@ const MAJORS = {
           "Uses computing to study biology and health, such as analyzing DNA data to better " +
           "understand diseases.",
         why: "It uses analytical thinking to answer questions from science and research."
+        careers: ["Bioinformatics Scientist", "Bioinformatics Engineer", "Computational Biologist", "Genomics", "etc."]
       }
     ]
   },
@@ -315,6 +319,7 @@ const MAJORS = {
           "Focuses on understanding customers and getting products noticed through advertising, " +
           "branding, social media, and market research.",
         why: "It combines creative ideas with understanding what people want."
+        careers: ["Digital & Performance Marketing", "Brand & Content Marketing", "Product Marketing", "Market Research & Analytics", "etc."]
       },
       {
         id: "finance",
@@ -324,6 +329,7 @@ const MAJORS = {
           "Focuses on money: investing, budgeting, risk, and helping companies and people make " +
           "sound financial decisions.",
         why: "It rewards careful number work and organized, methodical thinking."
+        careers: ["Corporate Finance & FP&A", "Investment Banking & Dealmaking", "Investment & Wealth Management", "etc."]
       },
       {
         id: "management",
@@ -332,6 +338,7 @@ const MAJORS = {
         description:
           "Focuses on leading teams, organizing projects, and running day-to-day operations.",
         why: "It is about working with people and keeping things organized and moving."
+        careers: ["Operations & General Manager", "Administrative Services & Facilities Manager", "Project & Program Manager", "etc."]
       },
       {
         id: "entrepreneurship",
@@ -341,6 +348,7 @@ const MAJORS = {
           "Focuses on starting and growing new ventures, from developing an idea to launching a " +
           "real business.",
         why: "It is about coming up with ideas and building them into something real."
+        careers: ["Founder", "Franchisee", "Social Entrepreneur", "E-Commerce & Digital Venture Lead"]
       }
     ]
   },
@@ -361,6 +369,7 @@ const MAJORS = {
           "Focuses on understanding mental health and supporting people through therapy and " +
           "counseling. It usually leads to graduate study.",
         why: "It centers on helping people, backed by scientific understanding."
+        careers: ["Medical Assistants", "Registered Nurses", "etc."]
       },
       {
         id: "cognitive",
@@ -370,6 +379,7 @@ const MAJORS = {
           "Focuses on how the brain produces thinking, memory, and decisions, using experiments " +
           "and data.",
         why: "It uses analytical thinking and research to answer scientific questions."
+        careers: ["Cognitive Neuroscientist", "College Professor", "Neuroinformatics", "etc."]
       },
       {
         id: "io",
@@ -379,6 +389,7 @@ const MAJORS = {
           "Applies psychology to the workplace, such as hiring, training, teamwork, and " +
           "employee well-being.",
         why: "It uses data and organized systems to improve how people work together."
+        careers: ["Workforce Insight Analyist", "Recruiting Manager", "Chief of Staff", "etc."]
       }
     ]
   },
@@ -399,6 +410,7 @@ const MAJORS = {
           "Prepares you for medical, dental, pharmacy, or other health careers, with focus on " +
           "anatomy, physiology, and patient care.",
         why: "It combines science with a desire to help people."
+        careers: ["Exercise Physiologist", "Healthcare Informatics", "Public Health Specialist", "etc."]
       },
       {
         id: "ecology",
@@ -407,6 +419,7 @@ const MAJORS = {
         description:
           "Focuses on ecosystems, wildlife, and conservation, often with fieldwork outdoors.",
         why: "It mixes scientific curiosity with hands-on work in the field."
+        careers: ["Field Ecologist", "Wildlife or Fisheries Biologist", "Restoration Ecologist", "etc."]
       },
       {
         id: "molecular",
@@ -415,6 +428,7 @@ const MAJORS = {
         description:
           "Focuses on how cells, genes, and proteins work, using lab research and data analysis.",
         why: "It rewards analytical thinking and research curiosity."
+        careers: ["Research Technician", "Medical Laboratory Technologist", "Forensic DNA Analyst", "etc."]
       },
       {
         id: "biotech",
@@ -423,6 +437,7 @@ const MAJORS = {
         description:
           "Focuses on practical lab techniques used in medicine, agriculture, and industry.",
         why: "It is a careful, hands-on way to put science to work."
+        careers: ["Biomanufacturing", "Quality Control Analyst", "Quality Assurance & Regulatory Affairs Specialist", "etc."]
       }
     ]
   },
@@ -443,6 +458,7 @@ const MAJORS = {
           "Focuses on researching, investigating, and telling true stories through writing, " +
           "audio, and video.",
         why: "It pairs storytelling with careful digging for facts."
+        careers: ["News & Beat Reporters", "Multimedia Journalists & Photojournalists", "Freelance Writers & Columnists", "etc."]
       },
       {
         id: "pr",
@@ -452,6 +468,7 @@ const MAJORS = {
           "Focuses on shaping how organizations connect with the public through messaging, " +
           "events, and media.",
         why: "It is built on relationships and creative messaging."
+        careers: ["Coordinator", "Media Relations Strategist", "Crisis & Reputation Manager", "etc."]
       },
       {
         id: "media",
@@ -461,6 +478,7 @@ const MAJORS = {
           "Focuses on making video, audio, and digital content using cameras, editing tools, " +
           "and studios.",
         why: "It is about creating and building media with your own hands."
+        careers: ["Director", "Producer", "Screenwriter", "Director of Photography", "Gaffer & Grip", "etc."]
       },
       {
         id: "orgcomm",
@@ -470,6 +488,7 @@ const MAJORS = {
           "Focuses on how communication works inside companies and teams, including " +
           "leadership, conflict, and change.",
         why: "It is about helping groups of people work together in an organized way."
+        careers: ["Internal Communications Manager", "Change Management", "Executive Communication Lead", "etc."]
       }
     ]
   },
@@ -489,6 +508,7 @@ const MAJORS = {
           "Focuses on writing fiction, poetry, and creative nonfiction, and learning from " +
           "workshops with other writers.",
         why: "It is about original ideas and stories about people."
+        careers: ["Author", "Editor & Proofreader", "Editorial Assistant", "Copywriter", "etc."]
       },
       {
         id: "literature",
@@ -497,6 +517,7 @@ const MAJORS = {
         description:
           "Focuses on reading closely, researching, and writing arguments about books and ideas.",
         why: "It rewards careful analysis and research."
+        careers: ["Book or Magazine Editor", "Literary Agent", "Copy Editor or Proofreader", "etc."]
       },
       {
         id: "technical-writing",
@@ -506,6 +527,7 @@ const MAJORS = {
           "Focuses on clear, organized writing for the workplace, such as manuals, reports, " +
           "and web content.",
         why: "It values clarity, organization, and careful thinking."
+        careers: ["Technical Writer", "API & Developer Documentation Writer", "Regulatory & Medical Writer", "etc."]
       }
     ]
   },
@@ -526,6 +548,7 @@ const MAJORS = {
           "Prepares you to teach young children across many subjects, with creative, " +
           "engaging lessons.",
         why: "It is built around caring for people and creative teaching."
+        careers: ["Kindergarten or Elementary Teacher", "Special Education or ESL/Bilingual Teacher", "etc."]
       },
       {
         id: "secondary",
@@ -534,6 +557,7 @@ const MAJORS = {
         description:
           "Prepares you to teach a specific subject to middle or high school students.",
         why: "It combines working with people with well-organized planning."
+        careers: ["High/Middle School Subject Teacher", "Career and Technical Education Teacher", "etc."]
       },
       {
         id: "special-ed",
@@ -543,6 +567,7 @@ const MAJORS = {
           "Prepares you to support students with different learning needs, using assessment " +
           "and individualized plans.",
         why: "It uses careful problem solving to help individual students."
+        careers: ["Paraprofessional/Classroom Technician", "Early Intervention Specialist", "etc."]
       },
       {
         id: "curriculum",
@@ -551,6 +576,7 @@ const MAJORS = {
         description:
           "Focuses on designing lessons, courses, and learning tools, including digital ones.",
         why: "It mixes creative design with organized planning."
+        careers: ["Instructional Designer", "E-Learning Developer", "Curriculum Developer/Specialist", "etc."]
       }
     ]
   }
@@ -852,6 +878,9 @@ function buildEmphasisCard(r, scores) {
   card.appendChild(makeEl("span", r.label, "badge"));
   card.appendChild(makeEl("h3", e.name));
   card.appendChild(makeEl("p", e.description));
+  if (e.careers) {
+    card.appendChild(makeE1("p", "career: " + e.careers.join(", ")));
+  }
 
   const matching = e.traits
     .filter(t => scores[t] > 0)
